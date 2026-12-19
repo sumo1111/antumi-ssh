@@ -1,0 +1,18 @@
+{
+  "id": "local.ssh",
+  "name": "SSH 工作台",
+  "version": "0.1.0",
+  "description": "多标签终端、SFTP 小文件传输与聊天单次诊断。需要配套的 Antumi SSH 宿主。",
+  "icon": { "path": "M2 3h16v14H2zM5 7l3 3-3 3m5 0h5" },
+  "engines": { "antumi": ">=0.23.3-beta.3 <1.0.0" },
+  "entry": { "runtime": "node", "main": "main.mjs" },
+  "contributes": { "pages": [{ "id": "desk", "label": "SSH", "entry": "page/index.html" }] },
+  "access": {
+    "networkFromSettings": true,
+    "antumi": [
+      { "scope": "ssh:connect", "why": "按你的选择连接主机，传递终端输入输出和文件。" },
+      { "scope": "conversations:read", "why": "选择可以申请一次诊断的聊天。" },
+      { "scope": "ssh:diagnose", "why": "指定聊天经你确认后可以执行一次固定的只读诊断。" }
+    ]
+  }
+}

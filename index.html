@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SSH 工作台</title>
+  <link rel="stylesheet" href="./app.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <aside>
+    <header><strong>SSH 工作台</strong><button id="add" title="新建连接">＋</button></header>
+    <input id="search" type="search" placeholder="搜索名称、分组或地址" aria-label="搜索服务器">
+    <nav id="hosts"></nav>
+    <small>仅保存地址、账号和指纹</small>
+  </aside>
+  <main>
+    <header><div id="tabs"></div><button id="files" disabled>文件</button><button id="access" disabled>临时授权</button></header>
+    <section id="workspace">
+      <article id="welcome">
+        <svg viewBox="0 0 48 48" width="48" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="42" height="34" rx="6"/><path d="m12 17 7 7-7 7m12 0h11"/></svg>
+        <h2>打开 SSH 终端</h2>
+        <p>选择已保存的服务器，或添加新连接。</p>
+        <button class="primary" id="start">新建连接</button>
+      </article>
+    </section>
+    <footer id="status" role="status">正在加载…</footer>
+  </main>
+  <dialog id="login"><form id="loginForm" autocomplete="off">
+    <header><strong>连接服务器</strong><button type="button" data-close>关闭</button></header>
+    <div class="pair"><label>名称<input id="label" maxlength="48" placeholder="默认使用主机地址"></label><label>分组<input id="group" maxlength="36" placeholder="未分组"></label></div>
+    <div class="pair"><label>主机地址<input id="host" required maxlength="253" placeholder="server.example.org"></label><label>端口<input id="port" required type="number" min="1" max="65535" value="22"></label></div>
+    <div class="pair"><label>用户名<input id="username" required maxlength="128"></label><label>认证方式<select id="auth"><option value="password">密码</option><option value="key">私钥文件</option></select></label></div>
+    <label id="keyRow" hidden>私钥文件<input id="key" type="file"></label>
+    <label><span id="pwdLabel">密码</span><input type="password" id="password" required autocomplete="new-password"></label>
+    <small id="known"></small>
+    <label class="row"><input type="checkbox" id="save" checked>保存服务器信息和指纹</label>
+    <p role="alert"></p>
+    <div class="row"><button type="button" id="remove">删除记录</button><button class="primary" id="open">连接</button></div>
+  </form></dialog>
+  <dialog id="verify"><form method="dialog">
+    <strong>核对主机指纹</strong><p id="identity"></p><code id="fingerprint"></code>
+    <p>请通过可信渠道核对指纹。确认后才会发送认证信息。</p>
+    <div class="row"><button value="cancel">取消</button><button class="primary" value="trust">指纹一致，继续</button></div>
+  </form></dialog>
+  <dialog id="browser">
+    <header><strong>SFTP 文件</strong><button data-close>关闭</button></header>
+    <form id="pathForm" class="row"><input id="path" aria-label="远程路径" required><button>前往</button></form>
+    <section id="entries"></section>
+    <label>上传新文件 · 最大 64 KiB，已有文件不会覆盖<input id="upload" type="file"></label>
+    <p role="alert"></p>
+  </dialog>
+  <dialog id="permission">
+    <header><strong>单次只读诊断</strong><button data-close>关闭</button></header>
+    <p id="destination"></p><label>指定聊天<select id="chat"></select></label>
+    <label>允许的操作<select id="action"><option value="uptime">运行时间 · uptime</option><option value="disk">根分区容量 · df -h /</option><option value="system">内核版本 · uname -srm</option></select></label>
+    <small>两分钟内有效。本轮结束、断开连接或执行一次即失效。执行前还会在聊天中请求确认。</small>
+    <p role="alert"></p>
+    <div class="row"><button id="revoke">撤销</button><button class="primary" id="grant">允许申请一次</button></div>
+  </dialog>
+</body>
+</html>

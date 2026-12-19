@@ -1,0 +1,13 @@
+{
+  "name": "antumi-ssh",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": {
+    "@antumi/plugin-sdk": "file:../antumi-host/packages/plugin-sdk",
+    "@xterm/xterm": "6.0.0",
+    "@xterm/addon-fit": "0.11.0",
+    "esbuild": "0.25.12"
+  }
+}
